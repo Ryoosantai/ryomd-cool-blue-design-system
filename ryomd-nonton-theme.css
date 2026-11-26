@@ -1,0 +1,366 @@
+/*
+ * RYOMD NONTON — Cool Blue Design Tokens
+ * Modes: light / dark via <html data-theme="light|dark">
+ * Primary blue is intentionally muted for broad surfaces; deep/bright blues
+ * are reserved for actions, focus, and selected states.
+ * IMPORTANT: --blue-50..900 are absolute palette values. Do not use them
+ * directly as component/page backgrounds, especially in dark mode. Use
+ * semantic aliases such as --primary-soft-bg, --nav-item-selected-bg,
+ * --surface, and --button-primary-bg instead. Use --chart-1..3 for charts.
+ * --primary-border-strong is reserved for selected-state indicators; use
+ * --primary-border-subtle (or --card-border) for decorative edges. "Subtle"
+ * means less visually prominent against the active theme surface, not lower
+ * absolute luminance; the luminance direction may differ between light/dark.
+ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 1. Background & surface */
+  --bg: #F5F9FC;
+  --surface: #FFFFFF;
+  --surface-2: #EFF5FA;
+  --surface-elevated: #FFFFFF;
+  --overlay: rgb(7 24 42 / 56%);
+
+  /* 2. Text */
+  --text-primary: #102A43;
+  --text-secondary: #486581;
+  --text-disabled: #6B7F91;
+  --text-inverse: #F7FBFF;
+  --text-link: #075985;
+
+  /* 3. Primary Blue — tonal scale 50–900 */
+  --blue-50: #F1F7FE;
+  --blue-100: #E2EFFD;
+  --blue-200: #C8E2FB;
+  --blue-300: #A5D0F7;
+  --blue-400: #75B7EF;
+  --blue-500: #4799E2;
+  --blue-600: #247CCB;
+  --blue-700: #1763A8;
+  --blue-800: #124B7E;
+  --blue-900: #0B3154;
+
+  /* Semantic aliases: use these for component backgrounds/states.
+     Keep raw --blue-50..900 for illustration and controlled accents only;
+     use --chart-* tokens for charts. */
+  --primary-soft-bg: var(--blue-50);
+  --primary-soft-hover-bg: var(--blue-100);
+  --primary-soft-active-bg: var(--blue-200);
+  --primary-soft-selected-bg: var(--blue-100);
+  --primary-soft-text: var(--blue-900);
+  --primary-border-strong: var(--blue-600); /* selected-state indicator: 3.73:1 vs selected nav background */
+  --primary-border-subtle: var(--blue-300); /* decorative only; less prominent vs light surfaces */
+  --primary-action-bg: var(--blue-700);
+  --primary-action-hover-bg: var(--blue-800);
+  --primary-action-active-bg: var(--blue-900);
+  --primary-action-text: #FFFFFF;
+  --primary-progress-fill: var(--blue-500);
+  --hero-gradient-start: #0B3154;
+  --hero-gradient-end: #183A58;
+  --hero-text: #F7FBFF;
+  --hero-text-muted: #DCEEFF;
+
+  /* Chart palette for light surfaces; use chart tokens, not raw --blue-* */
+  --chart-1: #1763A8;
+  --chart-2: #0F766E;
+  --chart-3: #B45309;
+  --chart-grid: #DCE6EF;
+  --chart-label: #486581;
+
+  /* 4. Secondary (cool teal) & restrained accent (warm amber) */
+  --secondary: #0F766E;
+  --secondary-strong: #115E59;
+  --secondary-soft: #E6F6F4;
+  --secondary-border: #9FD4CE;
+  --secondary-text: #115E59;
+  --accent: #B45309;
+  --accent-soft: #FFF7E6;
+  --accent-text: #92400E;
+
+  /* 5. Semantic colors: solid, soft background, readable text */
+  --success-solid: #15803D;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --error-solid: #B91C1C;
+  --error-bg: #FEE2E2;
+  --error-text: #991B1B;
+  --warning-solid: #A16207;
+  --warning-bg: #FEF3C7;
+  --warning-text: #854D0E;
+  --info-solid: #0369A1;
+  --info-bg: #E0F2FE;
+  --info-text: #075985;
+
+  /* 6. Borders, dividers and focus */
+  --border-default: #6F879B;
+  --border-subtle: #DCE6EF;
+  --border-strong: #49647A;
+  --focus-ring: #1763A8;
+  --focus-ring-shadow: 0 0 0 3px rgb(23 99 168 / 22%);
+
+  /* 7. Component states */
+  --button-primary-bg: var(--primary-action-bg);
+  --button-primary-hover: var(--primary-action-hover-bg);
+  --button-primary-active: var(--primary-action-active-bg);
+  --button-primary-text: var(--primary-action-text);
+  --button-primary-disabled-bg: #DCE6EF;
+  --button-primary-disabled-text: var(--text-disabled);
+  --nav-item-hover-bg: #EFF5FA;
+  --nav-item-active-bg: #D7E8F8;
+  --nav-item-selected-bg: var(--primary-soft-selected-bg);
+  --nav-item-selected-text: var(--primary-soft-text);
+  --nav-item-selected-border: var(--primary-border-strong);
+
+  --input-bg: #FFFFFF;
+  --input-text: var(--text-primary);
+  --input-placeholder: #526779;
+  --input-border: #6F879B;
+  --input-border-hover: #49647A;
+  --input-focus: var(--focus-ring);
+  --input-error: var(--error-solid);
+  --input-error-bg: #FFF7F7;
+
+  --card-border: var(--border-subtle);
+  --card-shadow: 0 8px 28px rgb(16 42 67 / 8%);
+  --control-radius: 12px;
+  --card-radius: 18px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 1. Background & surface — tuned, not a simple inversion */
+  --bg: #0B1420;
+  --surface: #111F2E;
+  --surface-2: #152638;
+  --surface-elevated: #1A2C3F;
+  --overlay: rgb(0 0 0 / 70%);
+
+  /* 2. Text */
+  --text-primary: #EAF3FA;
+  --text-secondary: #B4C7D8;
+  --text-disabled: #8FA3B5;
+  --text-inverse: #0B1B2B;
+  --text-link: #7CC4FF;
+
+  /* 3. Absolute tonal scale. Do not use raw --blue-* as dark-mode surfaces. */
+  --blue-50: #F1F7FE;
+  --blue-100: #E2EFFD;
+  --blue-200: #C8E2FB;
+  --blue-300: #A5D0F7;
+  --blue-400: #75B7EF;
+  --blue-500: #4799E2;
+  --blue-600: #247CCB;
+  --blue-700: #1763A8;
+  --blue-800: #124B7E;
+  --blue-900: #0B3154;
+
+  /* Dark-mode semantic aliases are independently tuned for dark surfaces. */
+  --primary-soft-bg: #12283B;
+  --primary-soft-hover-bg: #203A52;
+  --primary-soft-active-bg: #25445F;
+  --primary-soft-selected-bg: #183A58;
+  --primary-soft-text: #BFE3FF;
+  --primary-border-strong: #5A87A8; /* selected-state indicator: 3.06:1 vs selected nav background */
+  --primary-border-subtle: #47708F; /* decorative only; less prominent vs dark surfaces */
+  --primary-action-bg: #75B7EF;
+  --primary-action-hover-bg: #5FA9E9;
+  --primary-action-active-bg: #4799E2;
+  --primary-action-text: #0B1B2B;
+  --primary-progress-fill: #75B7EF;
+  --hero-gradient-start: #142D43;
+  --hero-gradient-end: #1A3B56;
+  --hero-text: #F1F7FC;
+  --hero-text-muted: #C7D8E7;
+
+  /* Dark-mode chart palette: luminous colors tuned for dark surfaces. */
+  --chart-1: #75B7EF;
+  --chart-2: #7AD7CE;
+  --chart-3: #F5C66A;
+  --chart-grid: #31475B;
+  --chart-label: #B4C7D8;
+
+  /* 4. Secondary & accent */
+  --secondary: #7AD7CE;
+  --secondary-strong: #A1E6DF;
+  --secondary-soft: #0D292B;
+  --secondary-border: #477F7D;
+  --secondary-text: #7AD7CE;
+  --accent: #F5C66A;
+  --accent-soft: #2B2518;
+  --accent-text: #F5C66A;
+
+  /* 5. Semantic colors */
+  --success-solid: #22C55E;
+  --success-bg: #0E2A20;
+  --success-text: #86EFAC;
+  --error-solid: #EF4444;
+  --error-bg: #341D24;
+  --error-text: #FCA5A5;
+  --warning-solid: #F59E0B;
+  --warning-bg: #352A13;
+  --warning-text: #FCD34D;
+  --info-solid: #0EA5E9;
+  --info-bg: #102D42;
+  --info-text: #7DD3FC;
+
+  /* 6. Borders, dividers and focus */
+  --border-default: #6F8CA6;
+  --border-subtle: #31475B;
+  --border-strong: #A0B8CC;
+  --focus-ring: #75B7EF;
+  --focus-ring-shadow: 0 0 0 3px rgb(117 183 239 / 28%);
+
+  /* 7. Component states */
+  --button-primary-bg: var(--primary-action-bg);
+  --button-primary-hover: var(--primary-action-hover-bg);
+  --button-primary-active: var(--primary-action-active-bg);
+  --button-primary-text: var(--primary-action-text);
+  --button-primary-disabled-bg: #26394B;
+  --button-primary-disabled-text: var(--text-disabled);
+  --nav-item-hover-bg: #182B3D;
+  --nav-item-active-bg: #203A52;
+  --nav-item-selected-bg: var(--primary-soft-selected-bg);
+  --nav-item-selected-text: var(--primary-soft-text);
+  --nav-item-selected-border: var(--primary-border-strong);
+
+  --input-bg: #111F2E;
+  --input-text: var(--text-primary);
+  --input-placeholder: #A7B7C6;
+  --input-border: #6F8CA6;
+  --input-border-hover: #A0B8CC;
+  --input-focus: var(--focus-ring);
+  --input-error: #FCA5A5;
+  --input-error-bg: #341D24;
+
+  --card-border: #3D5568; /* Decorative card edge; not a required control boundary */
+  --card-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+  --control-radius: 12px;
+  --card-radius: 18px;
+}
+
+/* Global application surfaces */
+html, body {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+body {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Example components: use these classes or map the variables to existing classes. */
+.ryo-card {
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.ryo-text-secondary { color: var(--text-secondary); }
+.ryo-link { color: var(--text-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ryo-link:hover { text-decoration: underline; }
+
+.ryo-btn-primary {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+.ryo-btn-primary:hover:not(:disabled) { background: var(--button-primary-hover); }
+.ryo-btn-primary:active:not(:disabled) { background: var(--button-primary-active); transform: translateY(1px); }
+.ryo-btn-primary:focus-visible,
+.ryo-theme-toggle:focus-visible,
+.ryo-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring-shadow);
+}
+.ryo-btn-primary:disabled,
+.ryo-btn-primary[aria-disabled="true"] {
+  background: var(--button-primary-disabled-bg);
+  color: var(--button-primary-disabled-text);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ryo-input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  font: inherit;
+}
+.ryo-input::placeholder { color: var(--input-placeholder); opacity: 1; }
+.ryo-input:hover:where(:not(:disabled)) { border-color: var(--input-border-hover); }
+.ryo-input:focus { border-color: var(--input-focus); }
+.ryo-input:disabled {
+  color: var(--text-disabled);
+  background: var(--surface-2);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+.ryo-input[aria-invalid="true"], .ryo-input.is-error {
+  border-color: var(--input-error);
+  box-shadow: inset 0 0 0 1px var(--input-error);
+  background: var(--input-error-bg);
+}
+.ryo-field-error { color: var(--error-text); font-size: 0.875rem; }
+
+.ryo-nav-item {
+  min-height: 44px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+}
+.ryo-nav-item:hover { background: var(--nav-item-hover-bg); color: var(--text-primary); }
+.ryo-nav-item:active { background: var(--nav-item-active-bg); }
+.ryo-nav-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring-shadow);
+}
+.ryo-nav-item[aria-current="page"], .ryo-nav-item.is-selected {
+  color: var(--nav-item-selected-text);
+  background: var(--nav-item-selected-bg);
+  border-color: var(--nav-item-selected-border);
+  font-weight: 700;
+}
+
+.ryo-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 9px; font-size: .78rem; font-weight: 700; }
+.ryo-badge--success { color: var(--success-text); background: var(--success-bg); }
+.ryo-badge--error { color: var(--error-text); background: var(--error-bg); }
+.ryo-badge--warning { color: var(--warning-text); background: var(--warning-bg); }
+.ryo-badge--info { color: var(--info-text); background: var(--info-bg); }
+.ryo-badge--accent { color: var(--accent-text); background: var(--accent-soft); }
+
+.ryo-theme-toggle {
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+.ryo-theme-toggle:hover { background: var(--nav-item-hover-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
